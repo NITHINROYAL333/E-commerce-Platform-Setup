@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes melt {
+  0% {
+    transform: perspective(400px) rotateX(0);
+    opacity: 1;
+  }
+  50% {
+    transform: perspective(400px) rotateX(-20deg) translateY(5px);
+    opacity: 0.8;
+  }
+  100% {
+    transform: perspective(400px) rotateX(0) translateY(0);
+    opacity: 1;
+  }
+}
+
+.melting-text {
+  display: inline-block;
+  animation: melt 3s ease-in-out infinite;
+  background: linear-gradient(45deg, #15803d 0%, #16a34a 100%);
+  -webkit-background-clip: text;
+  color: transparent;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.15);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
